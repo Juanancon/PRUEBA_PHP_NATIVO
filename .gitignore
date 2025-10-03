@@ -1,0 +1,42 @@
+# Dependencies
+/vendor/
+
+# Environment
+.env
+
+# Logs
+/logs/*.log
+
+# Cache
+/cache/*
+!/cache/.gitkeep
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+/coverage/
+.phpunit.result.cache
+test-results.log
+
+# Temporary files
+*.tmp
+*.bak
+
+# Build tools
+tailwindcss-*
+node_modules/
+package-lock.json
+
+# Claude AI
+.claude/
+
+# Documentation (if not needed in repo)
+prueba-php-nativo.pdf

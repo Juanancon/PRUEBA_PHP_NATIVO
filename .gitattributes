@@ -1,0 +1,15 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# PHP files
+*.php linguist-language=PHP text
+
+# Documentation
+*.md linguist-detectable=true text
+
+# Docker files
+docker/* linguist-vendored
+Dockerfile linguist-vendored
+
+# Exclude vendor from statistics
+vendor/* linguist-vendored

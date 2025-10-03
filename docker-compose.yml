@@ -1,0 +1,63 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: bookmanager_app
+    restart: unless-stopped
+    ports:
+      - "8000:80"
+    volumes:
+      - .:/var/www/html
+      - ./logs:/var/www/html/logs
+      - ./cache:/var/www/html/cache
+    environment:
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_NAME=bookmanager
+      - DB_USER=root
+      - DB_PASSWORD=secret
+    depends_on:
+      - mysql
+    networks:
+      - bookmanager_network
+
+  mysql:
+    image: mysql:8.0
+    container_name: bookmanager_mysql
+    restart: unless-stopped
+    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_DATABASE: bookmanager
+      MYSQL_USER: bookuser
+      MYSQL_PASSWORD: secret
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - bookmanager_network
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: bookmanager_phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: secret
+    depends_on:
+      - mysql
+    networks:
+      - bookmanager_network
+
+volumes:
+  mysql_data:
+    driver: local
+
+networks:
+  bookmanager_network:
+    driver: bridge
